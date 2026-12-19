@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bible Study Workspace</title>
-    <!-- 폰트 라인업: Bible 기본 7종 + Quote Maker 추가 11종 (총 18종) -->
+    <!-- 통일 검증 폰트 13종 (Bible 핵심 + Quote Maker 엄선, 1차 클릭 로딩 지연 방지) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cute+Font&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Dodum&family=Gugi&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Poor+Story&family=Sunflower:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600;700&family=Poor+Story&family=Sunflower:wght@300;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous"></script>
     <style>
@@ -4478,24 +4478,19 @@
 
         // 2. 한/영 다국어 폰트 목록 (Bible 기본 7종 + Quote Maker 추가 11종 = 18종)
         const fontOptions = [
-            { value: "'SUIT', sans-serif", ko: "수트체 (깔끔한 기본)", en: "SUIT (Clean Modern Sans)" },
+            { value: "'SUIT Variable', 'SUIT', sans-serif", ko: "수트체 (깔끔한 기본)", en: "SUIT (Clean Modern Sans)" },
+            { value: "'Gowun Batang', serif", ko: "고운바탕 (감성 명조)", en: "Gowun Batang (Lyrical Serif)" },
+            { value: "'Nanum Myeongjo', serif", ko: "나눔명조 (정통 명조)", en: "Nanum Myeongjo (Traditional Serif)" },
+            { value: "'Noto Serif KR', serif", ko: "본명조 (우아한 세리프)", en: "Noto Serif KR (Elegant Serif)" },
             { value: "'Gowun Dodum', sans-serif", ko: "고운돋움 (단정한 돋움)", en: "Gowun Dodum (Soft Classic Sans)" },
-            { value: "'IBM Plex Sans KR', 'Gulim', sans-serif", ko: "IBM 플렉스 (모던 고딕)", en: "IBM Plex Sans (Crisp Geometric)" },
-            { value: "'Noto Sans KR', sans-serif", ko: "본고딕 (Noto Sans 깔끔함)", en: "Noto Sans KR (Clean Sans)" },
-            { value: "'Noto Serif KR', serif", ko: "본명조 (Noto Serif 우아함)", en: "Noto Serif KR (Elegant Serif)" },
-            { value: "'Nanum Myeongjo', serif", ko: "나눔명조 (전통 세리프)", en: "Nanum Myeongjo (Traditional Serif)" },
-            { value: "'Sunflower', sans-serif", ko: "해바라기 (맑고 단정함)", en: "Sunflower (Bright Minimal)" },
-            { value: "'Jua', sans-serif", ko: "배민 주아체 (동글동글)", en: "Jua (Playful Rounded)" },
-            { value: "'Do Hyeon', sans-serif", ko: "배민 도현체 (강렬한 제목)", en: "Do Hyeon (Bold Display)" },
-            { value: "'Dongle', sans-serif", ko: "동글체 (부드러운 라운드)", en: "Dongle (Soft Rounded)" },
-            { value: "'Gaegu', cursive", ko: "개구쟁이체 (귀여운 손글씨)", en: "Gaegu (Cute Handwritten)" },
-            { value: "'Nanum Brush Script', cursive", ko: "나눔붓글씨 (감성 캘리그라피)", en: "Nanum Brush (Calligraphy)" },
-            { value: "'Nanum Pen Script', cursive", ko: "나눔펜글씨 (감성 손글씨)", en: "Nanum Pen (Expressive Script)" },
+            { value: "'IBM Plex Sans KR', sans-serif", ko: "IBM 플렉스 (모던 고딕)", en: "IBM Plex Sans (Crisp Geometric)" },
+            { value: "'Sunflower', sans-serif", ko: "해바라기 (맑고 단아함)", en: "Sunflower (Bright Minimal)" },
+            { value: "'Jua', sans-serif", ko: "배민 주아체 (동글동글)", en: "Jua (Rounded Display)" },
+            { value: "'Gaegu', cursive", ko: "개구쟁이체 (다정한 손글씨)", en: "Gaegu (Cute Handwritten)" },
             { value: "'Hi Melody', cursive", ko: "하이멜로디 (따뜻한 손글씨)", en: "Hi Melody (Warm Hand Lettering)" },
-            { value: "'Poor Story', cursive", ko: "서툰이야기 (담백한 손글씨)", en: "Poor Story (Charming Hand)" },
-            { value: "'Gamja Flower', cursive", ko: "감자꽃체 (친근한 손글씨)", en: "Gamja Flower (Friendly Script)" },
-            { value: "'Cute Font', cursive", ko: "큐트 폰트 (아기자기함)", en: "Cute Font (Playful Delicate)" },
-            { value: "'Gugi', cursive", ko: "구기체 (레트로 감성)", en: "Gugi (Retro Stylized)" }
+            { value: "'Nanum Pen Script', cursive", ko: "나눔 손글씨 펜 (감성 펜)", en: "Nanum Pen Script (Expressive Pen)" },
+            { value: "'Poor Story', cursive", ko: "동화체 · 서툰이야기", en: "Poor Story (Storybook Hand)" },
+            { value: "'Nanum Brush Script', cursive", ko: "나눔 붓글씨 (감성 캘리)", en: "Nanum Brush Script (Calligraphy)" }
         ];
 
         const paletteData = {
@@ -8961,9 +8956,46 @@
             requestAnimationFrame(fitPreviewToContainer);
         }
 
+        function extractPrimaryFontName(fontCss) {
+            const first = String(fontCss || '').split(',')[0].trim();
+            return first.replace(/^['"]|['"]$/g, '');
+        }
+
+        function ensureBibleFontLoaded(fontCss, sampleText) {
+            const name = extractPrimaryFontName(fontCss);
+            if (!name || !document.fonts || typeof document.fonts.load !== 'function') return Promise.resolve();
+            const sample = (sampleText || '태초에 하나님이 천지를 창조하시니라 가나다라마바사 123').slice(0, 48);
+            return Promise.all([
+                document.fonts.load(`400 24px "${name}"`, sample).catch(() => []),
+                document.fonts.load(`700 24px "${name}"`, sample).catch(() => [])
+            ]);
+        }
+
+        function prewarmBibleFonts() {
+            if (!document.fonts || typeof document.fonts.load !== 'function') return;
+            const run = () => {
+                fontOptions.forEach((f, idx) => {
+                    setTimeout(() => ensureBibleFontLoaded(f.value, '하나님 사랑 말씀 평안 은혜 가나다라'), idx * 120);
+                });
+            };
+            if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2500 });
+            else setTimeout(run, 900);
+        }
+        window.addEventListener('load', prewarmBibleFonts);
+
         function applyFont() {
-            const font = document.getElementById('font-preset').value;
-            document.getElementById('target-verse-text').style.fontFamily = font;
+            const sel = document.getElementById('font-preset');
+            const target = document.getElementById('target-verse-text');
+            const refEl = document.getElementById('target-verse-ref');
+            if (!sel || !target) return;
+            const font = sel.value;
+            target.style.fontFamily = font;
+            if (refEl) refEl.style.fontFamily = font;
+            ensureBibleFontLoaded(font, target.innerText).then(() => {
+                if (sel.value !== font) return;
+                target.style.fontFamily = font;
+                void target.offsetHeight;
+            });
         }
 
         function applyTextSize() {
