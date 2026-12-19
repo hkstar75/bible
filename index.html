@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cute+Font&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Dodum&family=Gugi&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Poor+Story&family=Sunflower:wght@300;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous"></script>
     <style>
         :root {
             --bg-color: #f1f5f9;
@@ -2515,6 +2516,23 @@
             border: none;
         }
         .fs-bar-btn.save:hover { background: #1d4ed8; }
+        .fs-bar-btn.kakao, .footer-action-btn.kakao {
+            background: #FEE500 !important;
+            color: #191919 !important;
+            border-color: rgba(25, 25, 25, 0.14) !important;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .fs-bar-btn.kakao:hover, .footer-action-btn.kakao:hover { background: #F5DC00 !important; }
+        .preview-side-btn.kakao-btn:hover {
+            background: #FEE500;
+            color: #191919;
+            border-color: rgba(254, 229, 0, 0.9);
+        }
+        .kakao-busy { opacity: 0.65; pointer-events: none; }
 
         .preview-scale-box { display: flex; align-items: center; justify-content: center; position: relative; }
         .preview-frame {
@@ -4091,6 +4109,11 @@
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
                     </button>
+                    <button type="button" class="preview-side-btn kakao-btn" id="preview-kakao-btn" onclick="shareBibleCardToKakao()" title="카카오톡 공유" data-title-ko="카카오톡 공유" data-title-en="Share to KakaoTalk">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.17.61-.62 2.21-.71 2.55-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.76.2 2.69.2 5.52 0 10-3.58 10-8s-4.48-8-10-8z"></path>
+                        </svg>
+                    </button>
                 </div>
 
                 <!-- 미리보기 하단 퀵 팝업 컨트롤 (화면비율 / 글꼴선택 / 배경밝기 / 글자색상 / 쉐도우) -->
@@ -4114,7 +4137,7 @@
 
 
 
-                <!-- 전체화면 미리보기 전용 하단 바 (이전으로 + 편집 + 이미지 저장) -->
+                <!-- 전체화면 미리보기 전용 하단 바 (이전으로 + 편집 + 카카오톡 + 이미지 저장) -->
                 <div id="preview-fs-bar">
                     <button type="button" class="fs-bar-btn back" id="fs-back-btn" onclick="handleFsBackAction()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -4123,6 +4146,10 @@
                     <button type="button" class="fs-bar-btn edit" id="fs-edit-btn" onclick="openEditorFromMeditationPreview()" style="display:none;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                         <span id="fs-edit-label">편집</span>
+                    </button>
+                    <button type="button" class="fs-bar-btn kakao" id="fs-kakao-btn" onclick="shareBibleCardToKakao()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.17.61-.62 2.21-.71 2.55-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.76.2 2.69.2 5.52 0 10-3.58 10-8s-4.48-8-10-8z"></path></svg>
+                        <span id="fs-kakao-label">카카오톡</span>
                     </button>
                     <button type="button" class="fs-bar-btn save" id="fs-save-btn" onclick="downloadCardImage()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -4321,6 +4348,10 @@
                 <div class="settings-footer">
                     <div class="footer-action-row">
                         <button type="button" class="footer-action-btn" id="open-preview-btn" onclick="togglePreviewFullscreen(true)">미리보기</button>
+                        <button type="button" class="footer-action-btn kakao" id="kakao-card-btn" onclick="shareBibleCardToKakao()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.17.61-.62 2.21-.71 2.55-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.76.2 2.69.2 5.52 0 10-3.58 10-8s-4.48-8-10-8z"></path></svg>
+                            <span id="kakao-card-label">카카오톡</span>
+                        </button>
                         <button type="button" class="footer-action-btn" id="download-card-btn" onclick="downloadCardImage()">저장하기</button>
                     </div>
                 </div>
@@ -5290,6 +5321,11 @@
             const canShareFiles = isRealMobileDevice() && typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
             if (btn) btn.innerText = t('saveBtnShort');
             if (fsSaveLabel) fsSaveLabel.innerText = canShareFiles ? t('fsShare') : t('fsSave');
+            const kakaoLbl = uiLang === 'en' ? 'KakaoTalk' : '카카오톡';
+            const kCard = document.getElementById('kakao-card-label');
+            const kFs = document.getElementById('fs-kakao-label');
+            if (kCard) kCard.innerText = kakaoLbl;
+            if (kFs) kFs.innerText = kakaoLbl;
         }
 
         function syncResponsiveUI() {
@@ -8969,7 +9005,24 @@
             link.click();
         }
 
-        function downloadCardImage() {
+        const BIBLE_KAKAO_JS_KEY = '4f8a1b4685827fd3cb26be46bb2935bc';
+        const BIBLE_KAKAO_CANONICAL_URL = 'https://bible-eta-livid.vercel.app';
+        let bibleKakaoShareBusy = false;
+
+        function ensureBibleKakaoInit() {
+            if (typeof window.Kakao === 'undefined') return false;
+            try {
+                if (!window.Kakao.isInitialized()) {
+                    window.Kakao.init(BIBLE_KAKAO_JS_KEY);
+                }
+                return window.Kakao.isInitialized();
+            } catch (err) {
+                console.error('Kakao.init error:', err);
+                return false;
+            }
+        }
+
+        function renderBibleCardToCanvas() {
             const originalTarget = document.getElementById('render-target');
             const preset = document.getElementById('dim-preset').value;
 
@@ -9035,22 +9088,30 @@
 
             offscreenContainer.appendChild(clone);
 
-            const refRaw = document.getElementById('target-verse-ref').innerText;
-            const refSafe = refRaw.replace(/\s+/g, '').replace(/[^가-힣a-zA-Z0-9_]/g, '');
-            const catSafe = document.getElementById('category-select').value;
-            const shortUid = Math.random().toString(36).substring(2, 6).toUpperCase();
-            const downloadFilename = `BibleCard_${refSafe}_${catSafe}_${shortUid}.png`;
-
-            html2canvas(clone, {
+            return html2canvas(clone, {
                 useCORS: true,
                 allowTaint: true,
                 backgroundColor: null,
                 width: targetWidth,
                 height: targetHeight,
                 scale: 1
-            }).then(async (canvas) => {
-                document.body.removeChild(offscreenContainer);
+            }).then((canvas) => {
+                if (offscreenContainer.parentNode) document.body.removeChild(offscreenContainer);
+                return canvas;
+            }).catch((err) => {
+                if (offscreenContainer.parentNode) document.body.removeChild(offscreenContainer);
+                throw err;
+            });
+        }
 
+        function downloadCardImage() {
+            const refRaw = document.getElementById('target-verse-ref').innerText;
+            const refSafe = refRaw.replace(/\s+/g, '').replace(/[^가-힣a-zA-Z0-9_]/g, '');
+            const catSafe = document.getElementById('category-select').value;
+            const shortUid = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const downloadFilename = `BibleCard_${refSafe}_${catSafe}_${shortUid}.png`;
+
+            renderBibleCardToCanvas().then(async (canvas) => {
                 if (isRealMobileDevice() && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
                     canvas.toBlob(async (blob) => {
                         if (!blob) {
@@ -9078,10 +9139,82 @@
                 }
             }).catch(err => {
                 console.error("Offscreen render failed:", err);
-                document.body.removeChild(offscreenContainer);
                 alert("Error saving card image.");
             });
         }
+
+        async function shareBibleCardToKakao() {
+            if (bibleKakaoShareBusy) return;
+            if (!ensureBibleKakaoInit()) {
+                showToast(uiLang === 'en'
+                    ? 'Could not load Kakao SDK. Please check your network.'
+                    : '카카오 SDK를 불러오지 못했습니다. 네트워크를 확인해 주세요.');
+                return;
+            }
+
+            bibleKakaoShareBusy = true;
+            const btns = ['preview-kakao-btn', 'fs-kakao-btn', 'kakao-card-btn']
+                .map(id => document.getElementById(id)).filter(Boolean);
+            btns.forEach(b => b.classList.add('kakao-busy'));
+            showToast(uiLang === 'en'
+                ? 'Preparing Bible card image for KakaoTalk...'
+                : '카카오톡에 보낼 말씀 카드 이미지를 준비 중입니다...');
+
+            try {
+                const canvas = await renderBibleCardToCanvas();
+                const blob = await new Promise((resolve, reject) => {
+                    try {
+                        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.90);
+                    } catch (e) {
+                        reject(e);
+                    }
+                });
+
+                const jpgFile = new File([blob], `bible_card_${Date.now()}.jpg`, { type: 'image/jpeg' });
+                const uploaded = await window.Kakao.Share.uploadImage({ file: [jpgFile] });
+                const imageUrl = uploaded?.infos?.original?.url;
+                if (!imageUrl) throw new Error('Kakao uploadImage did not return URL');
+
+                const refRaw = (document.getElementById('target-verse-ref')?.innerText || '').trim();
+                const verseRaw = (document.getElementById('target-verse-text')?.innerText || '').replace(/\s+/g, ' ').trim();
+                const titleText = refRaw || '오늘의 말씀 카드';
+                const descText = verseRaw ? (verseRaw.length > 90 ? `${verseRaw.slice(0, 88)}…` : verseRaw) : 'Bible Study Workspace';
+                const shareUrl = /^https?:\/\/bible-/i.test(window.location.origin) ? window.location.origin : BIBLE_KAKAO_CANONICAL_URL;
+
+                window.Kakao.Share.sendDefault({
+                    objectType: 'feed',
+                    content: {
+                        title: titleText,
+                        description: descText,
+                        imageUrl: imageUrl,
+                        imageWidth: canvas.width,
+                        imageHeight: canvas.height,
+                        link: {
+                            mobileWebUrl: shareUrl,
+                            webUrl: shareUrl
+                        }
+                    },
+                    buttons: [
+                        {
+                            title: uiLang === 'en' ? 'Open Bible Card' : '말씀 카드 만들기',
+                            link: {
+                                mobileWebUrl: shareUrl,
+                                webUrl: shareUrl
+                            }
+                        }
+                    ]
+                });
+            } catch (err) {
+                console.error('Bible Kakao Share error:', err);
+                showToast(uiLang === 'en'
+                    ? 'KakaoTalk share failed. Please verify the web domain in Kakao Developers.'
+                    : '카카오톡 공유 중 오류가 발생했습니다. 카카오 디벨로퍼스 도메인 등록을 확인해 주세요.');
+            } finally {
+                bibleKakaoShareBusy = false;
+                btns.forEach(b => b.classList.remove('kakao-busy'));
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => { ensureBibleKakaoInit(); });
 
         // ==========================================
         // 히스토리 로직 및 초기화(지우기) 기능
