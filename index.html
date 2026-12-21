@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bible Study Workspace</title>
-    <!-- 통일 검증 폰트 13종 (Bible 핵심 + Quote Maker 엄선, 1차 클릭 로딩 지연 방지) -->
+    <!-- 정예 통합 서체: 한글 8종 + 영문 8종 (즉시 로딩 · 언어별 자동 전환) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600;700&family=Poor+Story&family=Sunflower:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;600&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&family=Inter:wght@400;600&family=Jua&family=Lora:ital,wght@0,400;0,600;1,400&family=Nanum+Pen+Script&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Poor+Story&family=Space+Grotesk:wght@400;600&family=Sunflower:wght@300;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous"></script>
     <style>
@@ -4310,7 +4310,14 @@
                     <div class="editor-tab-panel" id="tab-panel-text">
                         <div class="option-block">
                             <h3 id="ui-font-title">글자 폰트 설정</h3>
-                            <select id="font-preset" onchange="applyFont()" style="margin-bottom:0;"></select>
+                            <div id="font-ko-wrap" style="margin-bottom:6px;">
+                                <div id="ui-font-ko-sub" style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:4px; display:none;">한글 글꼴</div>
+                                <select id="font-preset" onchange="applyFont(true)" style="margin-bottom:0;"></select>
+                            </div>
+                            <div id="font-en-wrap" style="display:none;">
+                                <div id="ui-font-en-sub" style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:4px;">영어 글꼴</div>
+                                <select id="font-en-preset" onchange="applyFont(false)" style="margin-bottom:0;"></select>
+                            </div>
                         </div>
 
                         <div class="option-block">
@@ -4476,22 +4483,28 @@
             return imageCategories[cat] || [];
         }
 
-        // 2. 한/영 다국어 폰트 목록 (Bible 기본 7종 + Quote Maker 추가 11종 = 18종)
+        // 2. 정예 통합 서체: 한글 8종 (개성 뚜렷 + 즉시 로딩) + 영문 8종 (모바일·SNS 선명 서체)
         const fontOptions = [
-            { value: "'SUIT Variable', 'SUIT', sans-serif", ko: "수트체 (깔끔한 기본)", en: "SUIT (Clean Modern Sans)" },
-            { value: "'Gowun Batang', serif", ko: "고운바탕 (감성 명조)", en: "Gowun Batang (Lyrical Serif)" },
-            { value: "'Nanum Myeongjo', serif", ko: "나눔명조 (정통 명조)", en: "Nanum Myeongjo (Traditional Serif)" },
-            { value: "'Noto Serif KR', serif", ko: "본명조 (우아한 세리프)", en: "Noto Serif KR (Elegant Serif)" },
-            { value: "'Gowun Dodum', sans-serif", ko: "고운돋움 (단정한 돋움)", en: "Gowun Dodum (Soft Classic Sans)" },
-            { value: "'IBM Plex Sans KR', sans-serif", ko: "IBM 플렉스 (모던 고딕)", en: "IBM Plex Sans (Crisp Geometric)" },
-            { value: "'Sunflower', sans-serif", ko: "해바라기 (맑고 단아함)", en: "Sunflower (Bright Minimal)" },
-            { value: "'Jua', sans-serif", ko: "배민 주아체 (동글동글)", en: "Jua (Rounded Display)" },
-            { value: "'Gaegu', cursive", ko: "개구쟁이체 (다정한 손글씨)", en: "Gaegu (Cute Handwritten)" },
-            { value: "'Hi Melody', cursive", ko: "하이멜로디 (따뜻한 손글씨)", en: "Hi Melody (Warm Hand Lettering)" },
-            { value: "'Nanum Pen Script', cursive", ko: "나눔 손글씨 펜 (감성 펜)", en: "Nanum Pen Script (Expressive Pen)" },
-            { value: "'Poor Story', cursive", ko: "동화체 · 서툰이야기", en: "Poor Story (Storybook Hand)" },
-            { value: "'Nanum Brush Script', cursive", ko: "나눔 붓글씨 (감성 캘리)", en: "Nanum Brush Script (Calligraphy)" }
+            { value: "'SUIT Variable', 'SUIT', sans-serif", ko: "수트체 (깔끔 모던)", en: "SUIT (Clean Modern Sans)", pairEn: "'Inter', sans-serif" },
+            { value: "'Sunflower', sans-serif", ko: "해바라기 (감성 포인트)", en: "Sunflower (Bright Minimal)", pairEn: "'Plus Jakarta Sans', sans-serif" },
+            { value: "'Jua', sans-serif", ko: "배민 주아체 (볼드 레트로)", en: "Jua (Rounded Bold)", pairEn: "'Fredoka', sans-serif" },
+            { value: "'Poor Story', cursive", ko: "동화책 (따뜻한 손글씨)", en: "Poor Story (Storybook Hand)", pairEn: "'Patrick Hand', cursive" },
+            { value: "'Gaegu', cursive", ko: "개구쟁이체 (다정한 필기)", en: "Gaegu (Cute Handwritten)", pairEn: "'Patrick Hand', cursive" },
+            { value: "'Nanum Pen Script', cursive", ko: "나눔 손글씨 펜 (감성 펜)", en: "Nanum Pen Script (Expressive Pen)", pairEn: "'Caveat', cursive" },
+            { value: "'IBM Plex Sans KR', sans-serif", ko: "IBM 플렉스 (정돈된 고딕)", en: "IBM Plex Sans (Geometric Sans)", pairEn: "'Space Grotesk', sans-serif" },
+            { value: "'Gowun Batang', serif", ko: "고운바탕 (클래식 명조)", en: "Gowun Batang (Lyrical Serif)", pairEn: "'Lora', serif" }
         ];
+        const enFontOptions = [
+            { value: "'Inter', sans-serif", ko: "Inter (모던 클린 산세리프)", en: "Inter (Modern Clean Sans)" },
+            { value: "'Plus Jakarta Sans', sans-serif", ko: "Plus Jakarta Sans (트렌디 SNS)", en: "Plus Jakarta Sans (Trendy SNS)" },
+            { value: "'Fredoka', sans-serif", ko: "Fredoka (둥근 볼드)", en: "Fredoka (Rounded Bold)" },
+            { value: "'Patrick Hand', cursive", ko: "Patrick Hand (따뜻한 손글씨)", en: "Patrick Hand (Warm Hand Lettering)" },
+            { value: "'Caveat', cursive", ko: "Caveat (감성 필기체)", en: "Caveat (Expressive Script)" },
+            { value: "'Lora', serif", ko: "Lora (시집 감성 세리프)", en: "Lora (Poetic Literary Serif)" },
+            { value: "'Playfair Display', serif", ko: "Playfair Display (에디토리얼 세리프)", en: "Playfair Display (Editorial Serif)" },
+            { value: "'Space Grotesk', sans-serif", ko: "Space Grotesk (모던 스튜디오)", en: "Space Grotesk (Modern Studio)" }
+        ];
+        let activeBibleCardLang = 'ko'; // 'ko' | 'en' | 'both'
 
         const paletteData = {
             fundamental: [
@@ -5025,16 +5038,53 @@
 
         function populateFontDropdown() {
             const select = document.getElementById('font-preset');
-            if (!select) return;
-            const prevVal = select.value || fontOptions[0].value;
-            select.innerHTML = '';
-            fontOptions.forEach(item => {
-                const opt = document.createElement('option');
-                opt.value = item.value;
-                opt.textContent = uiLang === 'en' ? item.en : item.ko;
-                select.appendChild(opt);
-            });
-            select.value = prevVal;
+            if (select) {
+                const prevVal = fontOptions.some(f => f.value === select.value) ? select.value : fontOptions[0].value;
+                select.innerHTML = '';
+                fontOptions.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.value;
+                    opt.textContent = uiLang === 'en' ? item.en : item.ko;
+                    select.appendChild(opt);
+                });
+                select.value = prevVal;
+            }
+            const enSel = document.getElementById('font-en-preset');
+            if (enSel) {
+                const prevEn = enFontOptions.some(f => f.value === enSel.value) ? enSel.value : enFontOptions[0].value;
+                enSel.innerHTML = '';
+                enFontOptions.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.value;
+                    opt.textContent = uiLang === 'en' ? item.en : item.ko;
+                    enSel.appendChild(opt);
+                });
+                enSel.value = prevEn;
+            }
+            syncBibleFontDropdownVisibility();
+        }
+
+        function syncBibleFontDropdownVisibility() {
+            const koWrap = document.getElementById('font-ko-wrap');
+            const enWrap = document.getElementById('font-en-wrap');
+            const koSub = document.getElementById('ui-font-ko-sub');
+            const enSub = document.getElementById('ui-font-en-sub');
+            if (koSub) koSub.textContent = uiLang === 'en' ? 'Korean Font' : '한글 글꼴';
+            if (enSub) enSub.textContent = uiLang === 'en' ? 'English Font' : '영어 글꼴';
+            if (activeBibleCardLang === 'en') {
+                if (koWrap) koWrap.style.display = 'none';
+                if (enWrap) enWrap.style.display = 'block';
+                if (enSub) enSub.style.display = 'none';
+            } else if (activeBibleCardLang === 'both') {
+                if (koWrap) koWrap.style.display = 'block';
+                if (enWrap) enWrap.style.display = 'block';
+                if (koSub) koSub.style.display = 'block';
+                if (enSub) enSub.style.display = 'block';
+            } else {
+                if (koWrap) koWrap.style.display = 'block';
+                if (enWrap) enWrap.style.display = 'none';
+                if (koSub) koSub.style.display = 'none';
+            }
         }
 
         function formatWindowTitle(abbr, chapter) {
@@ -7039,13 +7089,13 @@
                 verseNumbers.push(item.vNum);
 
                 const korHTML = qsmShowKor ? `
-                    <div class="card-line-group">
+                    <div class="card-line-group card-lang-ko">
                         <div>${escapeHtmlText(item.rawKor)}</div>
                         <div class="card-inline-ref">${names.ko} ${item.chNum}장 ${item.vNum}절</div>
                     </div>` : '';
 
                 const engHTML = qsmShowEng ? `
-                    <div class="card-line-group">
+                    <div class="card-line-group card-lang-en">
                         <div>${useEngPrimary ? escapeHtmlText(item.rawEng) : `<i>${escapeHtmlText(item.rawEng)}</i>`}</div>
                         <div class="card-inline-ref">${names.en} ${item.chNum}:${item.vNum}</div>
                     </div>` : '';
@@ -7064,10 +7114,11 @@
                 ? `${firstBookName}_${chRef}_${verseRef}`
                 : `${firstBookName} ${chRef}장 ${verseRef}절`;
 
+            const cardLangMode = (qsmShowKor && qsmShowEng) ? 'both' : (qsmShowEng ? 'en' : 'ko');
             imgModalBackTarget = { type: 'qsm', verses: qsmSelectedVerses.map(v => ({ ...v })) };
             qsmSelectedVerses = [];
             closeQuickSelectModal();
-            openImageCreator(combinedCardsHTML, "", referenceForFilename);
+            openImageCreator(combinedCardsHTML, "", referenceForFilename, { cardLang: cardLangMode });
         }
 
         function cancelGlobalSelection() {
@@ -7985,17 +8036,49 @@
                 });
             } else if (activePreviewPopover === 'font') {
                 titleEl.innerText = t('fontTitle');
-                const curFont = document.getElementById('font-preset')?.value || fontOptions[0].value;
-                const optsHtml = fontOptions.map(item =>
-                    `<option value="${item.value}" ${item.value === curFont ? 'selected' : ''}>${uiLang === 'en' ? item.en : item.ko}</option>`
+                const curKo = document.getElementById('font-preset')?.value || fontOptions[0].value;
+                const curEn = document.getElementById('font-en-preset')?.value || enFontOptions[0].value;
+                const koOptsHtml = fontOptions.map(item =>
+                    `<option value="${item.value}" ${item.value === curKo ? 'selected' : ''}>${uiLang === 'en' ? item.en : item.ko}</option>`
                 ).join('');
-                bodyEl.innerHTML = `<select id="pq-font-select" style="margin-bottom:0;">${optsHtml}</select>`;
+                const enOptsHtml = enFontOptions.map(item =>
+                    `<option value="${item.value}" ${item.value === curEn ? 'selected' : ''}>${uiLang === 'en' ? item.en : item.ko}</option>`
+                ).join('');
+                if (activeBibleCardLang === 'en') {
+                    bodyEl.innerHTML = `<select id="pq-font-en-select" style="margin-bottom:0;">${enOptsHtml}</select>`;
+                } else if (activeBibleCardLang === 'both') {
+                    bodyEl.innerHTML = `
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                            <div>
+                                <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:4px;">${uiLang === 'en' ? 'Korean Font' : '한글 글꼴'}</div>
+                                <select id="pq-font-select" style="margin-bottom:0;">${koOptsHtml}</select>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-bottom:4px;">${uiLang === 'en' ? 'English Font' : '영어 글꼴'}</div>
+                                <select id="pq-font-en-select" style="margin-bottom:0;">${enOptsHtml}</select>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    bodyEl.innerHTML = `<select id="pq-font-select" style="margin-bottom:0;">${koOptsHtml}</select>`;
+                }
                 const sel = document.getElementById('pq-font-select');
                 if (sel) {
                     sel.onchange = () => {
                         const mainSel = document.getElementById('font-preset');
                         if (mainSel) mainSel.value = sel.value;
-                        applyFont();
+                        applyFont(true);
+                        const pqEn = document.getElementById('pq-font-en-select');
+                        const mainEn = document.getElementById('font-en-preset');
+                        if (pqEn && mainEn) pqEn.value = mainEn.value;
+                    };
+                }
+                const enSel = document.getElementById('pq-font-en-select');
+                if (enSel) {
+                    enSel.onchange = () => {
+                        const mainEn = document.getElementById('font-en-preset');
+                        if (mainEn) mainEn.value = enSel.value;
+                        applyFont(false);
                     };
                 }
             } else if (activePreviewPopover === 'bright') {
@@ -8263,8 +8346,25 @@
             syncPreviewFsBar();
             modal.style.display = 'flex';
 
-            document.getElementById('target-verse-text').innerHTML = (kor || "") + (eng || "");
+            const verseTargetEl = document.getElementById('target-verse-text');
+            verseTargetEl.innerHTML = (kor || "") + (eng || "");
             document.getElementById('target-verse-ref').innerText = ref;
+            if (opts && opts.cardLang) {
+                activeBibleCardLang = opts.cardLang;
+            } else {
+                const hasKoEl = Boolean(verseTargetEl.querySelector('.card-lang-ko'));
+                const hasEnEl = Boolean(verseTargetEl.querySelector('.card-lang-en'));
+                if (hasKoEl && hasEnEl) activeBibleCardLang = 'both';
+                else if (hasEnEl) activeBibleCardLang = 'en';
+                else if (hasKoEl) activeBibleCardLang = 'ko';
+                else {
+                    const plain = verseTargetEl.innerText || '';
+                    const hasHangul = /[가-힣]/.test(plain);
+                    const hasLatin = /[A-Za-z]{4,}/.test(plain);
+                    activeBibleCardLang = (hasHangul && hasLatin) ? 'both' : (hasLatin && !hasHangul ? 'en' : 'ko');
+                }
+            }
+            syncBibleFontDropdownVisibility();
 
             document.getElementById('category-select').value = "landscape";
             document.getElementById('brightness-slider').value = 0;
@@ -8975,25 +9075,64 @@
             if (!document.fonts || typeof document.fonts.load !== 'function') return;
             const run = () => {
                 fontOptions.forEach((f, idx) => {
-                    setTimeout(() => ensureBibleFontLoaded(f.value, '하나님 사랑 말씀 평안 은혜 가나다라'), idx * 120);
+                    setTimeout(() => ensureBibleFontLoaded(f.value, '하나님 사랑 말씀 평안 은혜 가나다라'), idx * 90);
+                });
+                enFontOptions.forEach((f, idx) => {
+                    setTimeout(() => ensureBibleFontLoaded(f.value, 'In the beginning God created the heavens and earth'), idx * 80 + 180);
                 });
             };
             if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2500 });
-            else setTimeout(run, 900);
+            else setTimeout(run, 700);
         }
         window.addEventListener('load', prewarmBibleFonts);
 
-        function applyFont() {
-            const sel = document.getElementById('font-preset');
+        function applyFont(fromKoSelect = false) {
+            const koSel = document.getElementById('font-preset');
+            const enSel = document.getElementById('font-en-preset');
             const target = document.getElementById('target-verse-text');
             const refEl = document.getElementById('target-verse-ref');
-            if (!sel || !target) return;
-            const font = sel.value;
-            target.style.fontFamily = font;
-            if (refEl) refEl.style.fontFamily = font;
-            ensureBibleFontLoaded(font, target.innerText).then(() => {
-                if (sel.value !== font) return;
-                target.style.fontFamily = font;
+            if (!target) return;
+
+            const koFont = koSel?.value || fontOptions[0].value;
+            if (fromKoSelect && enSel) {
+                const matched = fontOptions.find(f => f.value === koFont);
+                if (matched && matched.pairEn && enFontOptions.some(e => e.value === matched.pairEn)) {
+                    enSel.value = matched.pairEn;
+                }
+            }
+            const enFont = enSel?.value || enFontOptions[0].value;
+
+            const koNodes = target.querySelectorAll('.card-lang-ko');
+            const enNodes = target.querySelectorAll('.card-lang-en');
+
+            if (activeBibleCardLang === 'en') {
+                target.style.fontFamily = enFont;
+                enNodes.forEach(el => { el.style.fontFamily = enFont; });
+                if (refEl) refEl.style.fontFamily = enFont;
+            } else if (activeBibleCardLang === 'both') {
+                target.style.fontFamily = koFont;
+                koNodes.forEach(el => { el.style.fontFamily = koFont; });
+                enNodes.forEach(el => { el.style.fontFamily = enFont; });
+                if (refEl) refEl.style.fontFamily = koFont;
+            } else {
+                target.style.fontFamily = koFont;
+                koNodes.forEach(el => { el.style.fontFamily = koFont; });
+                if (refEl) refEl.style.fontFamily = koFont;
+            }
+
+            const loaders = [];
+            if (activeBibleCardLang !== 'en') loaders.push(ensureBibleFontLoaded(koFont, target.innerText));
+            if (activeBibleCardLang !== 'ko') loaders.push(ensureBibleFontLoaded(enFont, target.innerText));
+            Promise.all(loaders).then(() => {
+                if (activeBibleCardLang === 'en') {
+                    target.style.fontFamily = enSel?.value || enFont;
+                    enNodes.forEach(el => { el.style.fontFamily = enSel?.value || enFont; });
+                } else if (activeBibleCardLang === 'both') {
+                    koNodes.forEach(el => { el.style.fontFamily = koSel?.value || koFont; });
+                    enNodes.forEach(el => { el.style.fontFamily = enSel?.value || enFont; });
+                } else {
+                    target.style.fontFamily = koSel?.value || koFont;
+                }
                 void target.offsetHeight;
             });
         }
