@@ -4186,6 +4186,7 @@
                         <div class="option-block">
                             <h3 id="ui-cat-title">배경 테마 선택</h3>
                             <select id="category-select" onchange="loadCategoryGallery()" style="margin-bottom:0;">
+                                <option value="christmas" id="opt-cat-christmas" selected>크리스마스</option>
                                 <option value="landscape" id="opt-cat-landscape">웅대한 랜드스케이프</option>
                                 <option value="tiny_life" id="opt-cat-tiny">생명력 있는 자연</option>
                                 <option value="baroque" id="opt-cat-baroque">바로크 명화 스타일</option>
@@ -4379,6 +4380,12 @@
         let ENG_DIR = './bsb';
 
         const imageCategories = {
+            christmas: [
+                './image/christmas/christmas1.jpg',
+                './image/christmas/christmas2.jpg',
+                './image/christmas/christmas3.jpg',
+                './image/christmas/christmas4.jpg'
+            ],
             landscape: [
                 './image/landscape/landscape1.jpg',
                 './image/landscape/landscape2.jpeg'
@@ -4396,6 +4403,7 @@
         };
 
         const autoDiscoveredCategories = {
+            christmas: null,
             landscape: null,
             tiny_life: null,
             baroque: null,
@@ -4587,6 +4595,7 @@
                 dimSns: 'SNS 정사각형 (1:1)',
                 dimPc: 'PC 배경화면 (16:9)',
                 catTitle: '배경 테마 선택',
+                catChristmas: '크리스마스',
                 catLandscape: '웅대한 랜드스케이프',
                 catTiny: '생명력 있는 자연',
                 catBaroque: '바로크 명화 스타일',
@@ -4774,6 +4783,7 @@
                 dimSns: 'SNS Square (1:1)',
                 dimPc: 'Desktop Wallpaper (16:9)',
                 catTitle: 'Background Theme',
+                catChristmas: 'Christmas',
                 catLandscape: 'Grand Landscape',
                 catTiny: 'Tiny Nature',
                 catBaroque: 'Baroque Fine Art',
@@ -4925,7 +4935,7 @@
             }
         };
 
-        let activeCategory = 'landscape';
+        let activeCategory = 'christmas';
         let currentImageIndex = 0;
         let selectedPaletteStyle = '#1e293b';
         let isSelectMode = false;
@@ -5168,6 +5178,7 @@
             setText('opt-dim-sns', t('dimSns'));
             setText('opt-dim-pc', t('dimPc'));
             setText('ui-cat-title', t('catTitle'));
+            setText('opt-cat-christmas', t('catChristmas'));
             setText('opt-cat-landscape', t('catLandscape'));
             setText('opt-cat-tiny', t('catTiny'));
             setText('opt-cat-baroque', t('catBaroque'));
@@ -7272,8 +7283,9 @@
             frame.style.transform = `scale(${currentPreviewScale})`;
         }
 
-        const categoryOrder = ['landscape', 'tiny_life', 'baroque', 'ani', 'impressionism', 'invitation', 'color_palette'];
+        const categoryOrder = ['christmas', 'landscape', 'tiny_life', 'baroque', 'ani', 'impressionism', 'invitation', 'color_palette'];
         const categoryLabelKeyMap = {
+            christmas: 'catChristmas',
             landscape: 'catLandscape',
             tiny_life: 'catTiny',
             baroque: 'catBaroque',
@@ -7284,12 +7296,12 @@
         };
 
         function getCategoryDisplayName(catKey) {
-            const key = categoryLabelKeyMap[catKey] || 'catLandscape';
+            const key = categoryLabelKeyMap[catKey] || 'catChristmas';
             return t(key);
         }
 
         function updatePreviewCategoryNavTooltips() {
-            const curCat = document.getElementById('category-select')?.value || activeCategory || 'landscape';
+            const curCat = document.getElementById('category-select')?.value || activeCategory || 'christmas';
             const idx = Math.max(0, categoryOrder.indexOf(curCat));
             const prevCat = categoryOrder[(idx - 1 + categoryOrder.length) % categoryOrder.length];
             const nextCat = categoryOrder[(idx + 1) % categoryOrder.length];
@@ -8366,7 +8378,7 @@
             }
             syncBibleFontDropdownVisibility();
 
-            document.getElementById('category-select').value = "landscape";
+            document.getElementById('category-select').value = "christmas";
             document.getElementById('brightness-slider').value = 0;
             bgPosX = 50;
             bgPosY = 50;
